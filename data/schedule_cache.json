@@ -1,159 +1,6 @@
 {
-  "fetched_at": "2026-11-30T16:01:12",
+  "fetched_at": "2026-12-01T11:01:13",
   "matches": [
-    {
-      "fixture_id": 3112683,
-      "league_id": 279,
-      "league": "伊朗超",
-      "home": "高尔高赫",
-      "away": "法加尔瑟帕斯",
-      "kickoff": "2026-11-30T20:45:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 2999017,
-      "league_id": 129,
-      "league": "塞尔超",
-      "home": "泽蒙",
-      "away": "拉尼奇1923",
-      "kickoff": "2026-11-30T21:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3026802,
-      "league_id": 30,
-      "league": "土超",
-      "home": "哥兹塔比",
-      "away": "特拉布宗体育",
-      "kickoff": "2026-12-01T00:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3012357,
-      "league_id": 10,
-      "league": "俄超",
-      "home": "沃罗涅日火炬",
-      "away": "莫斯科斯巴达",
-      "kickoff": "2026-12-01T00:30:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 2993880,
-      "league_id": 34,
-      "league": "意甲",
-      "home": "莱切",
-      "away": "亚特兰大",
-      "kickoff": "2026-12-01T01:30:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 2912949,
-      "league_id": 22,
-      "league": "挪超",
-      "home": "利勒斯特罗姆",
-      "away": "汉坎",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3026797,
-      "league_id": 30,
-      "league": "土超",
-      "home": "贝西克塔斯",
-      "away": "加拉塔萨雷",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3010489,
-      "league_id": 124,
-      "league": "罗甲",
-      "home": "克拉约瓦大学",
-      "away": "布加勒斯特迪纳摩",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 2998292,
-      "league_id": 7,
-      "league": "丹麦超",
-      "home": "欧登塞",
-      "away": "北西兰",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3001657,
-      "league_id": 118,
-      "league": "以超",
-      "home": "尼坦耶马卡比",
-      "away": "贝尔谢巴夏普尔",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3003217,
-      "league_id": 6,
-      "league": "波兰超",
-      "home": "哥罗纳",
-      "away": "克拉科维亚",
-      "kickoff": "2026-12-01T02:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3040838,
-      "league_id": 40,
-      "league": "意乙",
-      "home": "卡坦萨罗",
-      "away": "阿维利诺",
-      "kickoff": "2026-12-01T03:30:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3014195,
-      "league_id": 33,
-      "league": "西乙",
-      "home": "皇家奥维耶多",
-      "away": "塞尔塔B队",
-      "kickoff": "2026-12-01T03:30:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 2993876,
-      "league_id": 34,
-      "league": "意甲",
-      "home": "卡利亚里",
-      "away": "AC米兰",
-      "kickoff": "2026-12-01T03:45:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3013776,
-      "league_id": 31,
-      "league": "西甲",
-      "home": "西班牙人",
-      "away": "赫塔菲",
-      "kickoff": "2026-12-01T04:00:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3023532,
-      "league_id": 23,
-      "league": "葡超",
-      "home": "本菲卡",
-      "away": "法马利康",
-      "kickoff": "2026-12-01T04:15:00",
-      "schedule_page": "20261130"
-    },
-    {
-      "fixture_id": 3023533,
-      "league_id": 23,
-      "league": "葡超",
-      "home": "卡萨比亚",
-      "away": "布拉加",
-      "kickoff": "2026-12-01T04:15:00",
-      "schedule_page": "20261130"
-    },
     {
       "fixture_id": 3068897,
       "league_id": 192,
@@ -261,6 +108,96 @@
       "away": "卡利体育会 [秋3]",
       "kickoff": "2026-12-02T07:20:00",
       "schedule_page": "20261201"
+    },
+    {
+      "fixture_id": 3116148,
+      "league_id": 250,
+      "league": "哥伦甲附",
+      "home": "[秋2] 卡利美洲",
+      "away": "百万富翁 [秋7]",
+      "kickoff": "2026-12-02T09:30:00",
+      "schedule_page": "20261201"
+    },
+    {
+      "fixture_id": 3068903,
+      "league_id": 192,
+      "league": "亚冠精英",
+      "home": "[韩K联4] 全北现代",
+      "away": "大阪钢巴 [日职联17]",
+      "kickoff": "2026-12-02T18:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3069045,
+      "league_id": 350,
+      "league": "亚冠联2",
+      "home": "[韩K联1] FC首尔",
+      "away": "墨尔本胜利 [澳超9]",
+      "kickoff": "2026-12-02T18:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3089761,
+      "league_id": 350,
+      "league": "亚冠联2",
+      "home": "[越南联13] 越电信",
+      "away": "万隆 [印尼超6]",
+      "kickoff": "2026-12-02T18:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3068904,
+      "league_id": 192,
+      "league": "亚冠精英",
+      "home": "[泰超4] 狮子港(中)",
+      "away": "鹿岛鹿角 [日职联8]",
+      "kickoff": "2026-12-02T20:15:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3112684,
+      "league_id": 279,
+      "league": "伊朗超",
+      "home": "胡齐斯坦钢铁",
+      "away": "大不里士拖拉机",
+      "kickoff": "2026-12-02T21:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3039969,
+      "league_id": 137,
+      "league": "捷甲",
+      "home": "兹林",
+      "away": "比尔森胜利",
+      "kickoff": "2026-12-03T00:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3039916,
+      "league_id": 137,
+      "league": "捷甲",
+      "home": "利贝雷茨",
+      "away": "俄斯特拉发",
+      "kickoff": "2026-12-03T01:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3013870,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "皇家社会",
+      "away": "皇家马德里",
+      "kickoff": "2026-12-03T02:00:00",
+      "schedule_page": "20261202"
+    },
+    {
+      "fixture_id": 3001664,
+      "league_id": 118,
+      "league": "以超",
+      "home": "海法马卡比",
+      "away": "比达耶路撒冷",
+      "kickoff": "2026-12-03T02:30:00",
+      "schedule_page": "20261202"
     }
   ]
 }
