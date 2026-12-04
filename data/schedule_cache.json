@@ -1,15 +1,6 @@
 {
-  "fetched_at": "2026-12-04T11:01:15",
+  "fetched_at": "2026-12-04T16:01:13",
   "matches": [
-    {
-      "fixture_id": 3118919,
-      "league_id": 140,
-      "league": "墨西联附",
-      "home": "[秋6] 蒙特雷",
-      "away": "瓜达拉哈拉 [秋1]",
-      "kickoff": "2026-12-04T11:00:00",
-      "schedule_page": "20261204"
-    },
     {
       "fixture_id": 3062921,
       "league_id": 1122,
@@ -1466,6 +1457,141 @@
       "home": "阿尔克马尔",
       "away": "埃因霍温",
       "kickoff": "2026-12-06T03:00:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3003225,
+      "league_id": 6,
+      "league": "波兰超",
+      "home": "GKS卡托威斯",
+      "away": "华沙莱吉亚",
+      "kickoff": "2026-12-06T03:15:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3019212,
+      "league_id": 9,
+      "league": "德乙",
+      "home": "汉诺威96",
+      "away": "柏林赫塔",
+      "kickoff": "2026-12-06T03:30:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3000868,
+      "league_id": 27,
+      "league": "瑞士超",
+      "home": "苏黎世",
+      "away": "卢加诺",
+      "kickoff": "2026-12-06T03:30:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2993893,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "那不勒斯",
+      "away": "莱切",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2995416,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "朗斯",
+      "away": "勒阿弗尔",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2995419,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "摩纳哥",
+      "away": "昂热",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2995420,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "巴黎FC",
+      "away": "勒芒",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2995422,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "斯特拉斯堡",
+      "away": "洛里昂",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2997797,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "圣埃蒂安",
+      "away": "南锡",
+      "kickoff": "2026-12-06T03:45:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3003981,
+      "league_id": 36,
+      "league": "英超",
+      "home": "布伦特福德",
+      "away": "曼彻斯特城",
+      "kickoff": "2026-12-06T04:00:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3013785,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "巴塞罗那",
+      "away": "塞尔塔",
+      "kickoff": "2026-12-06T04:00:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3014207,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "特内里费",
+      "away": "埃登斯",
+      "kickoff": "2026-12-06T04:00:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 2996229,
+      "league_id": 16,
+      "league": "荷甲",
+      "home": "福图纳锡塔德",
+      "away": "兹沃勒",
+      "kickoff": "2026-12-06T04:00:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3023540,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "布拉加",
+      "away": "阿罗卡",
+      "kickoff": "2026-12-06T04:30:00",
+      "schedule_page": "20261205"
+    },
+    {
+      "fixture_id": 3116152,
+      "league_id": 250,
+      "league": "哥伦甲附",
+      "home": "[秋3] 卡利体育会",
+      "away": "卡利美洲 [秋2]",
+      "kickoff": "2026-12-06T05:45:00",
       "schedule_page": "20261205"
     }
   ]
