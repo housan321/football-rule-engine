@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T11:01:20",
+  "fetched_at": "2026-12-08T16:01:12",
   "matches": [
     {
       "fixture_id": 3062930,
@@ -512,6 +512,132 @@
       "home": "巴勒莫",
       "away": "克雷莫纳",
       "kickoff": "2026-12-10T03:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3008388,
+      "league_id": 37,
+      "league": "英冠",
+      "home": "德比郡",
+      "away": "布里斯托城",
+      "kickoff": "2026-12-10T03:45:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3008389,
+      "league_id": 37,
+      "league": "英冠",
+      "home": "林肯城",
+      "away": "斯托克城",
+      "kickoff": "2026-12-10T03:45:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3008390,
+      "league_id": 37,
+      "league": "英冠",
+      "home": "普雷斯顿",
+      "away": "朴茨茅斯",
+      "kickoff": "2026-12-10T03:45:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073073,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[英超1] 阿森纳",
+      "away": "皇家马德里 [西甲2]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073096,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[德甲1] 多特蒙德",
+      "away": "国际米兰 [意甲4]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073108,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[荷甲1] 埃因霍温",
+      "away": "马德里竞技 [西甲3]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073117,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[英超3] 利物浦",
+      "away": "波尔图 [葡超1]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073194,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[法甲11] 朗斯",
+      "away": "博德闪耀 [挪超1]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073198,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[奥甲3] LASK林茨",
+      "away": "费内巴切 [土超5]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3073206,
+      "league_id": 103,
+      "league": "欧冠杯",
+      "home": "[德甲12] 斯图加特",
+      "away": "里尔 [法甲6]",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3008391,
+      "league_id": 37,
+      "league": "英冠",
+      "home": "南安普敦",
+      "away": "伯恩利",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3014156,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "卡斯特利翁",
+      "away": "埃瓦尔",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3014159,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "格拉纳达",
+      "away": "特内里费",
+      "kickoff": "2026-12-10T04:00:00",
+      "schedule_page": "20261209"
+    },
+    {
+      "fixture_id": 3014164,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "安道尔FC",
+      "away": "马洛卡",
+      "kickoff": "2026-12-10T04:00:00",
       "schedule_page": "20261209"
     }
   ]
