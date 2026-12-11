@@ -54,6 +54,51 @@ class NotifyTests(unittest.TestCase):
         self.assertIn("-0.50", body)
         self.assertIn("T-60", body)
 
+    def test_body_marks_position_tiers(self):
+        s1 = make_result(True)
+        s1.strategy = "water_t60"
+        s1.side_line = 0.75
+        s1.is_giving = False
+        s2 = make_result(True)
+        s2.strategy = "conflict_t10"
+        s2.strategy_label = "conflict T-10m"
+        s2.side_line = 0.5
+        s2.is_giving = False
+        s2.match.league = "英超"
+        body = format_actionable_body([s1, s2])
+        self.assertIn("S1-core (0.75-1.0%)", body)
+        self.assertIn("S2 (0.25%)", body)
+        self.assertIn("仓位标记：S1-core 1", body)
+        self.assertIn("S2 1", body)
+
+    def test_subject_includes_position_counts(self):
+        cfg = EmailConfig(
+            host="127.0.0.1", port=25, mail_from="a@example.com",
+            mail_to=["b@example.com"], use_tls=False,
+        )
+        sent_messages = []
+
+        class FakeSMTP:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            def ehlo(self):
+                pass
+
+            def send_message(self, message):
+                sent_messages.append(message)
+
+            def quit(self):
+                pass
+
+        result = make_result(True)
+        result.strategy = "water_t60"
+        result.side_line = 0.75
+        result.is_giving = False
+        with patch("rule_engine.notify.smtplib.SMTP", FakeSMTP):
+            send_actionable_email([result], cfg)
+        self.assertIn("S1-core 1", sent_messages[0]["Subject"])
+
     def test_config_from_env(self):
         env = {
             "SMTP_HOST": "smtp.example.com",

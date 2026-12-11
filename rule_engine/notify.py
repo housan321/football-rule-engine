@@ -7,6 +7,7 @@ from email.message import EmailMessage
 from typing import Optional
 
 from .engine import AnalysisResult
+from .positions import ALL_TAGS, position_counts, position_of, position_summary
 
 
 @dataclass
@@ -101,24 +102,30 @@ def format_actionable_body(results: list[AnalysisResult]) -> str:
     rows = [r for r in results if r.actionable]
     lines = [
         f"可下注场次：{len(rows)}",
+        f"仓位标记：{position_summary(rows)}",
         "",
-        "fixture   策略              决策时点  联赛        开赛              对阵                                方向             side_line  水位   操作",
-        "--------  ----------------  --------  ----------  ----------------  ----------------------------------  --------------  ---------  -----  ----",
+        "fixture   策略              决策时点  联赛        开赛              对阵                                方向             side_line  水位   操作   仓位(建议注码)",
+        "--------  ----------------  --------  ----------  ----------------  ----------------------------------  --------------  ---------  -----  ----   --------------",
     ]
     for r in rows:
         match = r.match
         side = f"{r.side_line:+.2f}" if r.side_line is not None else "-"
         water = f"{r.water:.3f}" if r.water is not None else "-"
+        position = position_of(r)
+        mark = position.email_mark if position else "-"
         lines.append(
             f"{match.fixture_id:<8}  {r.strategy_label:<16}  "
             f"T-{r.decision_minutes:<7}  {(match.league or '-'):<10}  "
             f"{match.match_time.strftime('%Y-%m-%d %H:%M'):<16}  "
             f"{(match.home + ' vs ' + match.away):<34}  "
-            f"{r.direction_name:<14}  {side:<9}  {water:<5}  {r.stake}"
+            f"{r.direction_name:<14}  {side:<9}  {water:<5}  {r.stake:<5}  {mark}"
         )
     lines += [
         "",
         "说明：side_line 为下注方视角，负数=让球方；只记录触发的场次。",
+        "仓位：S1-core/S1-broad = water T-60m / conflict T-120m 的受让短盘"
+        "（S1-core 优先，标签互斥）；S2 = conflict T-10m 五大联赛受让。"
+        "建议注码为 bankroll 百分比，仅作邮件标记，不改变原始信号与 tracking 记录。",
         "规则：conflict T-10m / conflict T-120m / water T-60m；数据来源亚盘 odds_live_all；非投注建议。",
     ]
     return "\n".join(lines)
@@ -141,9 +148,17 @@ def send_actionable_email(
     if not actionable:
         return 0
 
+    counts = position_counts(actionable)
+    position_bits = [
+        f"{tag.key} {counts[tag.key]}"
+        for tag in ALL_TAGS
+        if counts[tag.key]
+    ]
+    position_suffix = f" ({' / '.join(position_bits)})" if position_bits else ""
+
     message = EmailMessage()
     message["Subject"] = (
-        f"{subject_prefix} {len(actionable)} 场可下注 "
+        f"{subject_prefix} {len(actionable)} 场可下注{position_suffix} "
         f"{actionable[0].analysis_time.strftime('%Y-%m-%d %H:%M')}"
     )
     message["From"] = config.mail_from

@@ -209,6 +209,14 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 只发**一封**邮件，正文列出本轮全部触发行，附件是本轮的小 CSV。不再生成
 `tracking/actionable_*.json`。
 
+> 邮件正文会为每行追加 `仓位(建议注码)` 标记（仅邮件展示，不改变 tracking CSV
+> 或触发条件）：
+> `S1-core` = water T-60m / conflict T-120m 受让且 `0.25 < side_line <= 1.0`
+> （0.75–1.0% bankroll/注）；
+> `S1-broad` = 同策略受让且 `0 <= side_line <= 1.0`（不含 core，0.5% bankroll/注）；
+> `S2` = conflict T-10m 五大联赛受让（0.25% bankroll/注）。
+> 邮件主题也会带上 `S1-core / S1-broad / S2` 的注数摘要。
+
 ## 调度器
 
 `python -m rule_engine.scheduler` 每轮：
