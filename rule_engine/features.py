@@ -30,7 +30,7 @@ from .models import AsianRow, CompanySeries
 # A "consensus" needs at least two companies on the same main line.  The
 # document's sample effectively used 6-8; this floor only guards against
 # degenerate one-company snapshots.
-MIN_SNAPSHOT_COMPANIES = 2
+MIN_SNAPSHOT_COMPANIES = 5
 EPS = 1e-9
 
 
