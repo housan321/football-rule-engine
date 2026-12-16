@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-16T11:01:16",
+  "fetched_at": "2026-12-16T16:01:07",
   "matches": [
     {
       "fixture_id": 3062948,
@@ -233,6 +233,168 @@
       "home": "普沃茨克维斯瓦",
       "away": "波兹南莱赫",
       "kickoff": "2026-12-18T03:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073815,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[希腊超1] 帕纳辛纳科斯",
+      "away": "布莱顿 [英超3]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073824,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[安道超3] 伊斯卡尔德斯",
+      "away": "奥胡斯 [丹麦超7]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073825,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[保甲2] 索非亚中央陆军",
+      "away": "图恩 [瑞士超8]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073832,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[意甲9] 亚特兰大",
+      "away": "米亚尔比 [瑞典超12]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073837,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[葡超8] 布拉加",
+      "away": "埃格纳蒂亚 [阿尔巴超1]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073839,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[荷甲2] 阿贾克斯",
+      "away": "赫塔菲 [西甲18]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073847,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[立陶甲1] 考诺萨基列斯",
+      "away": "弗赖堡 [德甲3]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073849,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[法甲5] 摩纳哥",
+      "away": "林肯红魔",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073855,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[罗甲1] 克拉约瓦大学",
+      "away": "哥本哈根 [丹麦超2]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073860,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[丹麦超1] 中日德兰",
+      "away": "斯普利特海杜克 [克亚甲2]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073862,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[塞尔超1] 贝尔格莱德红星",
+      "away": "特拉布宗体育 [土超2]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073866,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[比甲3] 根特",
+      "away": "布兰 [挪超7]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3073874,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[塞浦甲6] 帕福斯",
+      "away": "哈茨 [苏超3]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3075319,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[瑞士超1] 卢加诺",
+      "away": "圣图尔登 [比甲14]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3075327,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[丹麦超4] 北西兰",
+      "away": "古比斯 [芬超1]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3075328,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[荷甲4] 特温特",
+      "away": "阿拉木图凯拉特 [哈萨克超2]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3075335,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[波斯甲2] 巴尼亚卢卡战士",
+      "away": "里加FC [拉脱超2]",
+      "kickoff": "2026-12-18T04:00:00",
+      "schedule_page": "20261217"
+    },
+    {
+      "fixture_id": 3075351,
+      "league_id": 2187,
+      "league": "欧协联",
+      "home": "[捷甲8] 亚布洛内茨",
+      "away": "伊比利亚1999 [格鲁甲4]",
+      "kickoff": "2026-12-18T04:00:00",
       "schedule_page": "20261217"
     }
   ]
