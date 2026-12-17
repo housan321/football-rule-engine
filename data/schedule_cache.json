@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T11:01:12",
+  "fetched_at": "2026-12-17T16:01:08",
   "matches": [
     {
       "fixture_id": 3062949,
@@ -539,6 +539,51 @@
       "home": "埃因霍温青年队",
       "away": "FC埃因霍温",
       "kickoff": "2026-12-19T03:00:00",
+      "schedule_page": "20261218"
+    },
+    {
+      "fixture_id": 3018905,
+      "league_id": 8,
+      "league": "德甲",
+      "home": "拜仁慕尼黑",
+      "away": "云达不莱梅",
+      "kickoff": "2026-12-19T03:30:00",
+      "schedule_page": "20261218"
+    },
+    {
+      "fixture_id": 3040884,
+      "league_id": 40,
+      "league": "意乙",
+      "home": "维罗纳",
+      "away": "克雷莫纳",
+      "kickoff": "2026-12-19T03:30:00",
+      "schedule_page": "20261218"
+    },
+    {
+      "fixture_id": 2993911,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "莱切",
+      "away": "国际米兰",
+      "kickoff": "2026-12-19T03:45:00",
+      "schedule_page": "20261218"
+    },
+    {
+      "fixture_id": 3003655,
+      "league_id": 5,
+      "league": "比甲",
+      "home": "安特卫普",
+      "away": "旧海弗莱鲁汶",
+      "kickoff": "2026-12-19T03:45:00",
+      "schedule_page": "20261218"
+    },
+    {
+      "fixture_id": 3008412,
+      "league_id": 37,
+      "league": "英冠",
+      "home": "西布罗姆维奇",
+      "away": "谢菲尔德联",
+      "kickoff": "2026-12-19T04:00:00",
       "schedule_page": "20261218"
     }
   ]
