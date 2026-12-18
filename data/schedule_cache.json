@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T11:01:11",
+  "fetched_at": "2026-12-18T16:01:18",
   "matches": [
     {
       "fixture_id": 3062951,
@@ -1124,6 +1124,87 @@
       "home": "阿尔梅勒城",
       "away": "维特斯",
       "kickoff": "2026-12-20T03:00:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3019227,
+      "league_id": 9,
+      "league": "德乙",
+      "home": "波鸿",
+      "away": "马格德堡",
+      "kickoff": "2026-12-20T03:30:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3000875,
+      "league_id": 27,
+      "league": "瑞士超",
+      "home": "巴塞尔",
+      "away": "苏黎世",
+      "kickoff": "2026-12-20T03:30:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 2993906,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "罗马",
+      "away": "尤文图斯",
+      "kickoff": "2026-12-20T03:45:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3003647,
+      "league_id": 5,
+      "league": "比甲",
+      "home": "沙勒罗瓦",
+      "away": "亨克",
+      "kickoff": "2026-12-20T03:45:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3003649,
+      "league_id": 5,
+      "league": "比甲",
+      "home": "洛默尔",
+      "away": "拉路维尔",
+      "kickoff": "2026-12-20T03:45:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3013806,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "巴塞罗那",
+      "away": "皇家社会",
+      "kickoff": "2026-12-20T04:00:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3014221,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "阿尔梅里亚",
+      "away": "巴拉多利德",
+      "kickoff": "2026-12-20T04:00:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 2996250,
+      "league_id": 16,
+      "league": "荷甲",
+      "home": "乌德勒支",
+      "away": "海伦芬",
+      "kickoff": "2026-12-20T04:00:00",
+      "schedule_page": "20261219"
+    },
+    {
+      "fixture_id": 3023558,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "阿罗卡",
+      "away": "卡萨比亚",
+      "kickoff": "2026-12-20T04:30:00",
       "schedule_page": "20261219"
     }
   ]
