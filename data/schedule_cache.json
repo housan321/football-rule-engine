@@ -1,105 +1,6 @@
 {
-  "fetched_at": "2026-12-19T11:01:23",
+  "fetched_at": "2026-12-19T16:01:22",
   "matches": [
-    {
-      "fixture_id": 3123051,
-      "league_id": 21,
-      "league": "美职业",
-      "home": "[西1] 温哥华白浪",
-      "away": "新英格兰革命 [东3]",
-      "kickoff": "2026-12-19T10:00:00",
-      "schedule_page": "20261218"
-    },
-    {
-      "fixture_id": 3041414,
-      "league_id": 273,
-      "league": "澳超",
-      "home": "惠灵顿凤凰",
-      "away": "奥克兰FC",
-      "kickoff": "2026-12-19T12:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000584,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "千叶市原",
-      "away": "大阪樱花",
-      "kickoff": "2026-12-19T12:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000588,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "京都不死鸟",
-      "away": "冈山绿雉",
-      "kickoff": "2026-12-19T12:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000589,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "水户蜀葵",
-      "away": "FC东京",
-      "kickoff": "2026-12-19T13:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000590,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "名古屋鲸鱼",
-      "away": "广岛三箭",
-      "kickoff": "2026-12-19T13:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000583,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "福冈黄蜂",
-      "away": "清水鼓动",
-      "kickoff": "2026-12-19T13:30:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000592,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "长崎成功丸",
-      "away": "浦和红钻",
-      "kickoff": "2026-12-19T13:30:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3041415,
-      "league_id": 273,
-      "league": "澳超",
-      "home": "布里斯班狮吼",
-      "away": "西悉尼流浪者",
-      "kickoff": "2026-12-19T14:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000586,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "鹿岛鹿角",
-      "away": "东京绿茵",
-      "kickoff": "2026-12-19T14:00:00",
-      "schedule_page": "20261219"
-    },
-    {
-      "fixture_id": 3000591,
-      "league_id": 25,
-      "league": "日职联",
-      "home": "神户胜利船",
-      "away": "横滨水手",
-      "kickoff": "2026-12-19T14:00:00",
-      "schedule_page": "20261219"
-    },
     {
       "fixture_id": 3000585,
       "league_id": 25,
@@ -1403,6 +1304,42 @@
       "home": "埃因霍温",
       "away": "兹沃勒",
       "kickoff": "2026-12-21T03:00:00",
+      "schedule_page": "20261220"
+    },
+    {
+      "fixture_id": 2993907,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "亚特兰大",
+      "away": "那不勒斯",
+      "kickoff": "2026-12-21T03:45:00",
+      "schedule_page": "20261220"
+    },
+    {
+      "fixture_id": 3013805,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "拉科鲁尼亚",
+      "away": "皇家马德里",
+      "kickoff": "2026-12-21T04:00:00",
+      "schedule_page": "20261220"
+    },
+    {
+      "fixture_id": 3014223,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "卡斯特利翁",
+      "away": "格拉纳达",
+      "kickoff": "2026-12-21T04:00:00",
+      "schedule_page": "20261220"
+    },
+    {
+      "fixture_id": 3023564,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "圣克拉拉",
+      "away": "吉马良斯",
+      "kickoff": "2026-12-21T04:30:00",
       "schedule_page": "20261220"
     }
   ]
