@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21T11:01:15",
+  "fetched_at": "2026-12-21T16:01:18",
   "matches": [
     {
       "fixture_id": 3041418,
@@ -269,6 +269,15 @@
       "home": "布拉加",
       "away": "维塞乌",
       "kickoff": "2026-12-23T02:45:00",
+      "schedule_page": "20261222"
+    },
+    {
+      "fixture_id": 3023565,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "葡萄牙体育",
+      "away": "埃斯托里尔",
+      "kickoff": "2026-12-23T04:45:00",
       "schedule_page": "20261222"
     }
   ]
