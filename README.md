@@ -206,16 +206,18 @@ CSV 以 `(analysis_at, fixture_id, mode)` 去重；已回填的 result/CLV 不�
 CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 
 调度器每触发一条 `(fixture, strategy)` 就追加一行 CSV；如果本轮有多条触发，
-只发**一封**邮件，正文列出本轮全部触发行，附件是本轮的小 CSV。不再生成
+只发**一封**邮件，正文列出本轮可推送的触发行，附件是本轮的小 CSV。不再生成
 `tracking/actionable_*.json`。
 
+> `conflict_t10` 仍照常预测并写入 `tracking/paper_tracking.csv`，但**不进入邮件推送**
+> （正文、主题和附件都不包含 T-10m）；如果本轮只有 T-10m 触发，则不发邮件。
+>
 > 邮件正文会为每行追加 `仓位(建议注码)` 标记（仅邮件展示，不改变 tracking CSV
 > 或触发条件）：
 > `S1-core` = water T-60m / conflict T-120m 受让且 `0.25 < side_line <= 1.0`
 > （0.75–1.0% bankroll/注）；
-> `S1-broad` = 同策略受让且 `0 <= side_line <= 1.0`（不含 core，0.5% bankroll/注）；
-> `S2` = conflict T-10m 五大联赛受让（0.25% bankroll/注）。
-> 邮件主题也会带上 `S1-core / S1-broad / S2` 的注数摘要。
+> `S1-broad` = 同策略受让且 `0 <= side_line <= 1.0`（不含 core，0.5% bankroll/注）。
+> 邮件主题也会带上 `S1-core / S1-broad` 的注数摘要。
 
 ## 调度器
 
@@ -230,7 +232,8 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
    早于窗口不分析，晚于窗口不补单（避免在错误时点下注）。
 3. 只导入本轮 due 场次的赔率，逐 (fixture, strategy) 分析；
 4. 快照覆盖不足时**不标记完成**，下一轮仍会重试；覆盖正常则写入 `data/scheduler_state.json` 的 `done` 集合；
-5. 每条触发的 `(fixture, strategy)` 追加一行到 `tracking/paper_tracking.csv`，并发邮件；
+5. 每条触发的 `(fixture, strategy)` 追加一行到 `tracking/paper_tracking.csv`；
+   邮件只推送非 `conflict_t10` 的触发（T-10m 仍预测/跟踪，不发邮件）；
    Actions 只保留 CSV，不生成 `actionable_*.json`；
 6. 赛程刷新成功后回填已结束场次的 result/profit/CLV。
 

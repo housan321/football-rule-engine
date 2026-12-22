@@ -54,7 +54,7 @@ class NotifyTests(unittest.TestCase):
         self.assertIn("-0.50", body)
         self.assertIn("T-60", body)
 
-    def test_body_marks_position_tiers(self):
+    def test_body_marks_position_tiers_and_excludes_t10(self):
         s1 = make_result(True)
         s1.strategy = "water_t60"
         s1.side_line = 0.75
@@ -65,11 +65,24 @@ class NotifyTests(unittest.TestCase):
         s2.side_line = 0.5
         s2.is_giving = False
         s2.match.league = "英超"
+        s2.match.fixture_id = 999
         body = format_actionable_body([s1, s2])
+        self.assertIn("可下注场次：1", body)
         self.assertIn("S1-core (0.75-1.0%)", body)
-        self.assertIn("S2 (0.25%)", body)
         self.assertIn("仓位标记：S1-core 1", body)
-        self.assertIn("S2 1", body)
+        self.assertNotIn("S2 (0.25%)", body)
+        self.assertNotIn("999", body)
+
+    def test_t10_only_is_not_emailed(self):
+        s2 = make_result(True)
+        s2.strategy = "conflict_t10"
+        s2.strategy_label = "conflict T-10m"
+        s2.side_line = 0.5
+        s2.is_giving = False
+        s2.match.league = "英超"
+        body = format_actionable_body([s2])
+        self.assertIn("可下注场次：0", body)
+        self.assertNotIn("S2 (0.25%)", body)
 
     def test_subject_includes_position_counts(self):
         cfg = EmailConfig(

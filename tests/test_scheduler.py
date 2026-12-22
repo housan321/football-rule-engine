@@ -221,8 +221,8 @@ class SchedulerTests(unittest.TestCase):
                 home="H",
                 away="A",
             ),
-            strategy="conflict_t10",
-            strategy_label="conflict T-10m",
+            strategy="water_t60",
+            strategy_label="water T-60m",
             decision_minutes=10,
             analysis_time=datetime(2026, 11, 8, 11, 50),
             direction="away",
@@ -273,6 +273,77 @@ class SchedulerTests(unittest.TestCase):
         append.assert_called_once()
         send.assert_called_once()
         self.assertFalse(hasattr(scheduler, "append_actionable_json"))
+
+    def test_run_once_tracks_t10_without_email(self):
+        now = datetime(2026, 11, 8, 11, 50)
+        matches = [
+            {"fixture_id": 1, "kickoff": "2026-11-08 12:00", "league_id": 1}
+        ]
+        state = {
+            "date": "2026-11-08",
+            "done": {"conflict_t10": [], "conflict_t120": [1], "water_t60": [1]},
+        }
+        kickoff = datetime(2026, 11, 8, 12, 0)
+        result = SimpleNamespace(
+            match=SimpleNamespace(
+                fixture_id=1,
+                match_time=kickoff,
+                league="英超",
+                home="H",
+                away="A",
+            ),
+            strategy="conflict_t10",
+            strategy_label="conflict T-10m",
+            decision_minutes=10,
+            analysis_time=datetime(2026, 11, 8, 11, 50),
+            direction="away",
+            direction_name="A",
+            triggered=True,
+            side_line=0.75,
+            is_giving=False,
+            confidence=100,
+            confidence_label="触发",
+            experimental_default=True,
+            actionable=True,
+            stake="1单位",
+            line=-0.75,
+            water=0.82,
+            reason="test",
+            data_quality={"coverage_ok": True},
+        )
+        email_cfg = SimpleNamespace(
+            host="smtp.example.com", port=587, use_ssl=False, use_tls=True,
+            mail_to=["a@example.com"],
+        )
+        conn = MagicMock()
+        with patch.object(scheduler, "load_state", return_value=state), patch.object(
+            scheduler,
+            "load_or_refresh_schedule",
+            return_value=(matches, False),
+        ), patch.object(scheduler, "save_state"), patch.object(
+            scheduler, "ingest_main", return_value=0
+        ), patch.object(
+            scheduler, "load_config", return_value=object()
+        ), patch.object(
+            scheduler, "connect", return_value=conn
+        ), patch.object(
+            scheduler, "fetch_match", return_value=SimpleNamespace(match_time=kickoff)
+        ), patch.object(
+            scheduler, "fetch_asian", return_value=[object()]
+        ), patch.object(
+            scheduler, "analyze", return_value=result
+        ), patch.object(
+            scheduler, "append_rows", return_value=(1, 0)
+        ) as append, patch.object(
+            scheduler, "email_config_from_env", return_value=email_cfg
+        ) as email_cfg_mock, patch.object(
+            scheduler, "send_actionable_email", return_value=1
+        ) as send:
+            rc = scheduler.run_once(now)
+        self.assertEqual(rc, 1)
+        append.assert_called_once()
+        send.assert_not_called()
+        email_cfg_mock.assert_not_called()
 
     def test_valid_cache_does_not_refresh(self):
         with tempfile.TemporaryDirectory() as tmp:

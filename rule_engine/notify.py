@@ -9,6 +9,19 @@ from typing import Optional
 from .engine import AnalysisResult
 from .positions import ALL_TAGS, position_counts, position_of, position_summary
 
+# conflict_t10 is still predicted and written to paper_tracking.csv, but it is
+# deliberately excluded from email pushes.
+EMAIL_EXCLUDED_STRATEGIES = frozenset({"conflict_t10"})
+
+
+def email_eligible(results: list[AnalysisResult]) -> list[AnalysisResult]:
+    """Actionable results that should be listed in the email push."""
+    return [
+        r
+        for r in results
+        if r.actionable and r.strategy not in EMAIL_EXCLUDED_STRATEGIES
+    ]
+
 
 @dataclass
 class EmailConfig:
@@ -99,10 +112,11 @@ def email_config_from_env(args=None) -> Optional[EmailConfig]:
 
 
 def format_actionable_body(results: list[AnalysisResult]) -> str:
-    rows = [r for r in results if r.actionable]
+    rows = email_eligible(results)
     lines = [
         f"可下注场次：{len(rows)}",
         f"仓位标记：{position_summary(rows)}",
+        "推送范围：不含 conflict T-10m（该模式仍预测并写入 tracking，不发邮件）",
         "",
         "fixture   策略              决策时点  联赛        开赛              对阵                                方向             side_line  水位   操作   仓位(建议注码)",
         "--------  ----------------  --------  ----------  ----------------  ----------------------------------  --------------  ---------  -----  ----   --------------",
@@ -124,7 +138,7 @@ def format_actionable_body(results: list[AnalysisResult]) -> str:
         "",
         "说明：side_line 为下注方视角，负数=让球方；只记录触发的场次。",
         "仓位：S1-core/S1-broad = water T-60m / conflict T-120m 的受让短盘"
-        "（S1-core 优先，标签互斥）；S2 = conflict T-10m 五大联赛受让。"
+        "（S1-core 优先，标签互斥）；conflict T-10m 仍预测/跟踪，但不进入邮件推送。"
         "建议注码为 bankroll 百分比，仅作邮件标记，不改变原始信号与 tracking 记录。",
         "规则：conflict T-10m / conflict T-120m / water T-60m；数据来源亚盘 odds_live_all；非投注建议。",
     ]
@@ -137,14 +151,16 @@ def send_actionable_email(
     attachment: tuple[str, bytes] | None = None,
     subject_prefix: str = "[盘口引擎]",
 ) -> int:
-    """Send one email listing only this run's actionable fixtures.
+    """Send one email listing this run's actionable fixtures.
+
+    conflict_t10 is excluded from the email (it is still predicted and tracked).
 
     The optional attachment is a per-run CSV built from the new actionable
     rows; the cumulative paper_tracking.csv is never attached.
 
     Returns the number of actionable fixtures included.
     """
-    actionable = [r for r in results if r.actionable]
+    actionable = email_eligible(results)
     if not actionable:
         return 0
 

@@ -38,7 +38,7 @@ def conflict_series(decision_home=1.02, decision_away=0.82, decision_line=-0.75)
                 (10, decision_line, decision_home, decision_away),
             ],
         )
-        for cid, name in [(2, "Bet365"), (3, "皇冠"), (7, "澳门"), (11, "韦德")]
+        for cid, name in [(2, "Bet365"), (3, "皇冠"), (7, "澳门"), (11, "韦德"), (22, "平博")]
     ]
 
 
@@ -54,14 +54,16 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result.stake, "1单位")
         self.assertEqual(result.analysis_time, KICKOFF - timedelta(minutes=10))
         self.assertEqual(result.prev_time, KICKOFF - timedelta(minutes=30))
-        self.assertEqual(result.companies_prev, 4)
-        self.assertEqual(result.companies_decision, 4)
+        self.assertEqual(result.companies_prev, 5)
+        self.assertEqual(result.companies_decision, 5)
 
     def test_best_price_is_selected(self):
         companies = [
             series(2, "Bet365", [(30, -0.5, 0.95, 0.90), (10, -0.75, 1.02, 0.82)]),
             series(3, "皇冠", [(30, -0.5, 0.95, 0.90), (10, -0.75, 1.00, 0.86)]),
             series(7, "澳门", [(30, -0.5, 0.95, 0.90), (10, -0.75, 0.98, 0.84)]),
+            series(11, "韦德", [(30, -0.5, 0.95, 0.90), (10, -0.75, 0.99, 0.84)]),
+            series(22, "平博", [(30, -0.5, 0.95, 0.90), (10, -0.75, 0.97, 0.84)]),
         ]
         result = analyze(MATCH, "conflict_t10", companies, price="best")
         self.assertTrue(result.triggered)
@@ -77,7 +79,7 @@ class EngineTests(unittest.TestCase):
                 name,
                 [(30, -0.5, 0.95, 0.90), (10, -0.75, 0.88, 1.04)],
             )
-            for cid, name in [(2, "Bet365"), (3, "皇冠")]
+            for cid, name in [(2, "Bet365"), (3, "皇冠"), (7, "澳门"), (11, "韦德"), (22, "平博")]
         ]
         result = analyze(MATCH, "conflict_t10", companies)
         self.assertFalse(result.triggered)

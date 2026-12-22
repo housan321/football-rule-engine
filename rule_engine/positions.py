@@ -7,6 +7,7 @@ reader can map each signal to the paper-trading position it belongs to:
 * ``S1-core``  : water T-60m / conflict T-120m, receiving side, 0.5-1.0 line
 * ``S1-broad`` : same strategies and receiving side, 0-1.0 line (excluding core)
 * ``S2``       : conflict T-10m, one of the five major leagues, receiving side
+  (kept for classification; conflict_t10 is tracked but excluded from email)
 
 "receiving" means ``side_line >= 0`` (``is_giving`` is false).
 """

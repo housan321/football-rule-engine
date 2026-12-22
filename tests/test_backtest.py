@@ -125,7 +125,7 @@ class BacktestTests(unittest.TestCase):
         match = Match(1, kickoff, home="主队", away="客队", league="测试",
                       home_score=0, away_score=1)
         companies = []
-        for cid, name in [(2, "Bet365"), (3, "皇冠"), (7, "澳门")]:
+        for cid, name in [(2, "Bet365"), (3, "皇冠"), (7, "澳门"), (11, "韦德"), (22, "平博")]:
             companies.append(
                 CompanySeries(
                     cid,

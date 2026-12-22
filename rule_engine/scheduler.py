@@ -12,7 +12,7 @@ from .engine import analyze
 from .ingest import crawl
 from .ingest.all import main as ingest_main
 from .leagues import LEAGUE_IDS
-from .notify import email_config_from_env, send_actionable_email
+from .notify import email_config_from_env, email_eligible, send_actionable_email
 from .rules import STRATEGIES, StrategySpec
 from .tracker import (
     append_rows,
@@ -385,28 +385,33 @@ def run_once(now: datetime) -> int:
         except OSError as exc:
             print(f"  [warn] tracker write failed: {exc}")
 
-        email_cfg = email_config_from_env()
-        if email_cfg is None:
-            print("  [warn] email skipped: SMTP_HOST / MAIL_FROM / MAIL_TO not configured")
+        email_actionable = email_eligible(actionable)
+        if not email_actionable:
+            print("  [email] skipped: conflict T-10m tracked only, no email push")
         else:
-            try:
-                attachment = (
-                    f"actionable_{now.strftime('%Y-%m-%d_%H%M')}.csv",
-                    build_actionable_csv(rows),
-                )
-                print(
-                    f"  [email] smtp {email_cfg.host}:{email_cfg.port} "
-                    f"ssl={email_cfg.use_ssl} tls={email_cfg.use_tls}"
-                )
-                sent = send_actionable_email(
-                    results, email_cfg, attachment=attachment
-                )
-                print(
-                    f"  [email] sent {sent} fixture(s) to "
-                    f"{', '.join(email_cfg.mail_to)}"
-                )
-            except Exception as exc:  # noqa: BLE001
-                print(f"  [warn] email send failed: {exc}")
+            email_rows = [result_to_tracker_row(r) for r in email_actionable]
+            email_cfg = email_config_from_env()
+            if email_cfg is None:
+                print("  [warn] email skipped: SMTP_HOST / MAIL_FROM / MAIL_TO not configured")
+            else:
+                try:
+                    attachment = (
+                        f"actionable_{now.strftime('%Y-%m-%d_%H%M')}.csv",
+                        build_actionable_csv(email_rows),
+                    )
+                    print(
+                        f"  [email] smtp {email_cfg.host}:{email_cfg.port} "
+                        f"ssl={email_cfg.use_ssl} tls={email_cfg.use_tls}"
+                    )
+                    sent = send_actionable_email(
+                        email_actionable, email_cfg, attachment=attachment
+                    )
+                    print(
+                        f"  [email] sent {sent} fixture(s) to "
+                        f"{', '.join(email_cfg.mail_to)}"
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  [warn] email send failed: {exc}")
 
     for key, values in state["done"].items():
         state["done"][key] = sorted(set(int(v) for v in values))
