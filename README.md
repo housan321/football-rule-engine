@@ -1,16 +1,17 @@
 # 盘口-水位共识规则引擎
 
-把《规则回测分析结果.docx》里的三条**多时间窗亚盘背离规则**脚本化：
+把《规则回测分析结果.docx》里的多时间窗亚盘背离规则脚本化（并在其上新增了 `water_t90`）：
 
 | 策略 key | 名称 | 比较两个共识快照 | 下注时点 |
 |---|---|---|---|
 | `conflict_t10` | conflict T-10m | T-30m → T-10m | T-10m |
 | `conflict_t120` | conflict T-120m | T-3h → T-2h | T-2h（T-120m） |
 | `water_t60` | water T-60m | T-2h → T-1h | T-1h（T-60m） |
+| `water_t90` | water T-90m | T-2.5h → T-90m | T-90m |
 
 只读 MySQL 里的赛前亚盘主盘（`line_no=0`），不调用 LLM，不使用欧赔/基本面。
 本项目**已移除**旧的 T-01/T-02/T-03 水位规则、置信度评分和 `--experimental-default` gate；
-当前引擎只实现上述三条规则。
+当前引擎实现上述四条规则。
 
 ## 规则定义
 
@@ -50,12 +51,14 @@
 → 下注：买水位方向，在 decision 时点下注
 ```
 
-**water**（`water_t60`）：
+**water**（`water_t60` / `water_t90`）：
 
 ```
 |Δline| < 0.25          # 盘口没有明显移动
 |相对水位| >= 0.06      # 只有水位信号
-→ 下注：买水位方向，在 T-60m 下注
+→ 下注：买水位方向
+  water_t60：T-2h → T-1h，在 T-60m 下注
+  water_t90：T-2.5h → T-90m，在 T-90m 下注
 ```
 
 只比较两个快照的净变化；中间的来回震荡、哪家公司先动都不影响判定。
@@ -93,7 +96,7 @@ Python 3.10+。
 ## 使用
 
 ```bash
-# 单场：默认跑三条策略
+# 单场：默认跑四条策略
 python -m rule_engine analyze --fixture-id 3010473
 
 # 多场 + 指定策略 + 指定价格口径
@@ -117,7 +120,7 @@ python -m rule_engine run --dates 2026-11-05 --leagues 350
 `--strategies` 接受 `all`、逗号分隔或空格分隔的 key：
 
 ```text
-conflict_t10   conflict_t120   water_t60
+conflict_t10   conflict_t120   water_t60   water_t90
 ```
 
 `--price` 只影响 `analyze/scan/run/track` 记录的下注价；回测始终同时报告 consensus 和 best。
@@ -202,7 +205,7 @@ python -m rule_engine track-update --excel tracking/paper_tracking.csv
 ```
 
 CSV 以 `(analysis_at, fixture_id, mode)` 去重；已回填的 result/CLV 不会被覆盖。
-`stage` 列为 `T-10` / `T-120` / `T-60`，`mode` 列为策略名称。
+`stage` 列为 `T-10` / `T-120` / `T-90` / `T-60`，`mode` 列为策略名称。
 CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 
 调度器每触发一条 `(fixture, strategy)` 就追加一行 CSV；如果本轮有多条触发，
@@ -214,7 +217,7 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 >
 > 邮件正文会为每行追加 `仓位(建议注码)` 标记（仅邮件展示，不改变 tracking CSV
 > 或触发条件）：
-> `S1-core` = water T-60m / conflict T-120m 受让且 `0.25 < side_line <= 1.0`
+> `S1-core` = water T-60m / water T-90m / conflict T-120m 受让且 `0.25 < side_line <= 1.0`
 > （0.75–1.0% bankroll/注）；
 > `S1-broad` = 同策略受让且 `0 <= side_line <= 1.0`（不含 core，0.5% bankroll/注）。
 > 邮件主题也会带上 `S1-core / S1-broad` 的注数摘要。
@@ -227,6 +230,7 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 2. 对每场、每条策略检查是否落在决策窗口内（默认 grace 15 分钟，
    `SCHEDULE_GRACE_MINUTES`）：
    - `conflict_t120`：距开赛 105–120 分钟；
+   - `water_t90`：距开赛 75–90 分钟；
    - `water_t60`：距开赛 45–60 分钟；
    - `conflict_t10`：距开赛 0–10 分钟；
    早于窗口不分析，晚于窗口不补单（避免在错误时点下注）。
@@ -242,7 +246,7 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
 > 08:00 前开赛的比赛；08:00–11:00 开赛的比赛要等 16:00 那一轮。
 
 > **触发频率与补跑**：窗口从 `kickoff - decision_minutes` 开始，之后每一轮都算到期，
-> 直到写进 `done` 或开赛。漏跑/失败的 T-120、T-60 会在后续轮次标记 `(catch-up)`
+> 直到写进 `done` 或开赛。漏跑/失败的 T-120、T-90、T-60 会在后续轮次标记 `(catch-up)`
 > 继续分析（快照仍锚定决策时点，结果与准点分析一致）。
 > `conflict_t10` 的窗口只有 0–10 分钟，没有补跑空间，cron 必须至少每 ~10 分钟运行一次。
 
@@ -263,7 +267,8 @@ CLV 使用开赛前最后一份共识快照（`kickoff - 1s`）。
   "done": {
     "conflict_t10": [3010473],
     "conflict_t120": [3010473],
-    "water_t60": [3010473]
+    "water_t60": [3010473],
+    "water_t90": [3010473]
   }
 }
 ```
@@ -314,7 +319,7 @@ python -m rule_engine import --help
   `6/10/13/23`（或用 `--companies all` 重新抓取），否则快照只会用到部分公司
 - 读取 `odds_live_all`（主盘 + 赛前），只取 `line_no=0`、`phase='prematch'`
 - 快照 cutoff 为**包含**（`<=`），与文档的 `cutoff <= T-30m` 一致
-- 欧赔表仍会导入，但当前三条规则**不使用**欧赔；文档的结论是欧赔没有提供额外确认
+- 欧赔表仍会导入，但当前四条规则**不使用**欧赔；文档的结论是欧赔没有提供额外确认
 
 ## 联赛白名单
 
@@ -364,7 +369,7 @@ football-rule-engine/
     db.py          # 只读 MySQL：比赛、亚盘、欧赔、sup、回测比赛
     models.py      # 数据类
     features.py    # 共识快照 + 快照净变化
-    rules.py       # 三条策略的定义、阈值、评估
+    rules.py       # 四条策略的定义、阈值、评估
     engine.py      # 单场单策略分析结果（方向/盘口/水位/审计）
     backtest.py    # 逐场回测 + best/consensus/opposite + bootstrap CI
     walkforward.py # 月度稳定性
@@ -396,15 +401,15 @@ python -m unittest discover -s tests -v
 
 ## 已知限制
 
-1. **只有三条规则**：没有旧的水位区间、澳门反向、欧亚交叉等启发式规则，也没有置信度评分。
+1. **只有四条规则**：没有旧的水位区间、澳门反向、欧亚交叉等启发式规则，也没有置信度评分。
 2. **样本与多重检验**：文档自己指出 97 个 T-10m 事件是在 9 个窗口 × 多个模式里扫描得到的，存在多重检验风险；本引擎不对此做统计校正。
 3. **价格口径**：`best` 是同一主盘口上的最高公司水位，不是跨盘口最优价；实际限额、滑点和失效报价未建模。
 4. **快照公司数**：DB 公司可用性随场次变化；少于 `--min-asian-companies` 时不触发。
-5. **欧赔未接入规则**：当前三条规则是纯亚盘内部信号。
+5. **欧赔未接入规则**：当前四条规则是纯亚盘内部信号。
 6. **调度频率**：T-10m 需要 ~10 分钟一次的 cron，否则会漏单。
 
 ## 下一步
 
 - 只用 2024-25 全量 history 做一次真正的样本外确认（文档建议）；
-- 纸面跟踪三条规则，重点看 `conflict_t10` 的 best/consensus 差距；
+- 纸面跟踪四条规则，重点看 `conflict_t10` 的 best/consensus 差距；
 - 不要用 2025-26/26-27 调阈值；如需扩展，另建预注册规则。

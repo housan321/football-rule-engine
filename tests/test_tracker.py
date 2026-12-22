@@ -72,6 +72,9 @@ class TrackerTests(unittest.TestCase):
         result.strategy = "conflict_t10"
         result.strategy_label = "conflict T-10m"
         self.assertEqual(result_to_tracker_row(result)["stage"], "T-10")
+        result.strategy = "water_t90"
+        result.strategy_label = "water T-90m"
+        self.assertEqual(result_to_tracker_row(result)["stage"], "T-90")
 
     def test_append_and_update(self):
         with tempfile.TemporaryDirectory() as tmp:

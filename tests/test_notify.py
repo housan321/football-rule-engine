@@ -84,6 +84,19 @@ class NotifyTests(unittest.TestCase):
         self.assertIn("可下注场次：0", body)
         self.assertNotIn("S2 (0.25%)", body)
 
+    def test_water_t90_is_emailed(self):
+        result = make_result(True)
+        result.strategy = "water_t90"
+        result.strategy_label = "water T-90m"
+        result.side_line = 0.75
+        result.is_giving = False
+        result.match.fixture_id = 777
+        body = format_actionable_body([result])
+        self.assertIn("可下注场次：1", body)
+        self.assertIn("777", body)
+        self.assertIn("water T-90m", body)
+        self.assertIn("S1-core (0.75-1.0%)", body)
+
     def test_subject_includes_position_counts(self):
         cfg = EmailConfig(
             host="127.0.0.1", port=25, mail_from="a@example.com",

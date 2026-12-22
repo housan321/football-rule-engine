@@ -58,6 +58,9 @@ class PositionTests(unittest.TestCase):
                 position_of(make_result("water_t60", side_line=line)), S1_CORE
             )
             self.assertEqual(
+                position_of(make_result("water_t90", side_line=line)), S1_CORE
+            )
+            self.assertEqual(
                 position_of(make_result("conflict_t120", side_line=line)), S1_CORE
             )
 
@@ -65,6 +68,9 @@ class PositionTests(unittest.TestCase):
         for line in (0.0, 0.25):
             self.assertEqual(
                 position_of(make_result("water_t60", side_line=line)), S1_BROAD
+            )
+            self.assertEqual(
+                position_of(make_result("water_t90", side_line=line)), S1_BROAD
             )
 
     def test_s1_rejects_long_or_giving(self):

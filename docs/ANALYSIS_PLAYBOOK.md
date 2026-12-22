@@ -8,8 +8,9 @@
 
 > ⚠️ **历史文档（2026-11-20 起失效）**：旧的 T-01/T-02/T-03 水位规则、
 > 置信度评分、`--experimental-default` / `--only-giving` / `--min-confidence`
-> 已从代码中移除。当前实现只有《规则回测分析结果.docx》的三条共识快照规则
-> （`conflict_t10` / `conflict_t120` / `water_t60`），请以根目录 `README.md` 为准。
+> 已从代码中移除。当前实现为四条共识快照规则
+> （`conflict_t10` / `conflict_t120` / `water_t60` / `water_t90`），
+> 请以根目录 `README.md` 为准。
 > 本文以下内容仅作为旧版回测纪要保留。
 
 ---
@@ -613,14 +614,15 @@ python -m rule_engine track-update --excel tracking/paper_tracking.csv
 1. 读 `data/schedule_cache.json`（含 `league` 联赛名、`home` 主队、`away` 客队）；
 2. 每天 11:00 / 16:00（北京时间）之后第一次运行刷新缓存，爬 D-1 / D / D+1 赛程页；
 3. 刷新成功后顺带结算已结束场次，回填 `result` / `profit` / CLV 到 `paper_tracking.csv`；
-4. 三条预注册策略（`rule_engine/rules.py` 的 `STRATEGIES`）：
+4. 四条策略（`rule_engine/rules.py` 的 `STRATEGIES`）：
    - `conflict_t120`：距开赛 105–120 分钟（盘口与水位方向冲突）；
+   - `water_t90`：距开赛 75–90 分钟（水位单边移动）；
    - `water_t60`：距开赛 45–60 分钟（水位单边移动）；
-   - `conflict_t10`：距开赛 0–10 分钟（收盘前冲突）；
+   - `conflict_t10`：距开赛 0–10 分钟（收盘前冲突，不发邮件）；
    - 窗口从决策时点开始，之后每一轮都算到期，直到写进 `done` 或开赛，不会提前；`SCHEDULE_GRACE_MINUTES`（默认 15）只用于区分正常窗口与 `(catch-up)` 标记；
 5. 只导入本轮 due 场次的赔率，按 `SCHEDULE_MIN_ASIAN`（默认 2）家公司覆盖率与 `SCHEDULE_PRICE`（默认 `consensus`）分析；
 6. 数据覆盖不足、抓取失败或分析异常的场次不记为已处理，下一轮继续重试，直到开赛（日志标记 `(catch-up)`）；
-7. 有 `actionable=是` 时写 `tracking/paper_tracking.csv`，邮件只发本轮新增 actionable（附件只含本轮注单）；
+7. 有 `actionable=是` 时写 `tracking/paper_tracking.csv`，邮件只发本轮新增的非 `conflict_t10` actionable（附件只含本轮注单）；
 8. 更新 `data/scheduler_state.json` 去重：只保留 `date` + `done`（按策略记录当天已成功分析的 fixture_id，无论是否触发），日期翻转后重置；启动时从 `paper_tracking.csv` 最近 2 小时已触发注单恢复 `done`，避免重启/跨午夜后重复分析或重复下注；
 9. 把 `data/` 与 `tracking/` 的结果提交回仓库（需要 `contents: write`）。
 

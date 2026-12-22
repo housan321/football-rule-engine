@@ -61,10 +61,18 @@ class SchedulerTests(unittest.TestCase):
                 "catch_up"
             ]
         self.assertEqual(by_fixture[1], {"conflict_t120": False})
-        self.assertEqual(by_fixture[2], {"water_t60": False, "conflict_t120": True})
+        self.assertEqual(
+            by_fixture[2],
+            {"water_t60": False, "water_t90": True, "conflict_t120": True},
+        )
         self.assertEqual(
             by_fixture[3],
-            {"conflict_t10": False, "water_t60": True, "conflict_t120": True},
+            {
+                "conflict_t10": False,
+                "water_t60": True,
+                "water_t90": True,
+                "conflict_t120": True,
+            },
         )
         self.assertNotIn(4, by_fixture)  # window not reached yet
         self.assertNotIn(5, by_fixture)  # already started
@@ -78,13 +86,15 @@ class SchedulerTests(unittest.TestCase):
                 "conflict_t10": [],
                 "conflict_t120": [1],
                 "water_t60": [1],
+                "water_t90": [1],
             }
         }
         pairs = due_pairs(matches, state, now)
         self.assertEqual(pairs, [])
         pairs = due_pairs(matches, {"done": {}}, now)
         self.assertEqual(
-            {p["strategy"] for p in pairs}, {"water_t60", "conflict_t120"}
+            {p["strategy"] for p in pairs},
+            {"water_t60", "water_t90", "conflict_t120"},
         )
 
     def test_seed_recent_tracker_state(self):
@@ -94,7 +104,8 @@ class SchedulerTests(unittest.TestCase):
                 "analysis_at,fixture_id,kickoff,stage\n"
                 "2026-11-08 11:50:00,1,2026-11-08 12:00,T-10\n"
                 "2026-11-08 10:00:00,2,2026-11-08 12:00,T-120\n"
-                "2026-11-08 08:00:00,3,2026-11-08 09:00,T-10\n",
+                "2026-11-08 08:00:00,3,2026-11-08 09:00,T-10\n"
+                "2026-11-08 11:20:00,4,2026-11-08 12:50,T-90\n",
                 encoding="utf-8-sig",
             )
             state = {"date": "2026-11-08", "done": {}}
@@ -104,6 +115,7 @@ class SchedulerTests(unittest.TestCase):
                 )
         self.assertIn(1, state["done"]["conflict_t10"])
         self.assertIn(2, state["done"]["conflict_t120"])
+        self.assertIn(4, state["done"]["water_t90"])
         self.assertNotIn(3, state["done"]["conflict_t10"])
 
     def test_load_state_drops_legacy_keys_and_unknown_strategies(self):
@@ -133,6 +145,7 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(set(state["done"]), set(scheduler.STRATEGIES))
         self.assertEqual(state["done"]["conflict_t10"], [10])
         self.assertEqual(state["done"]["water_t60"], [20])
+        self.assertEqual(state["done"]["water_t90"], [])
         self.assertNotIn("removed_t30", state["done"])
 
     def test_match_label(self):
@@ -192,10 +205,10 @@ class SchedulerTests(unittest.TestCase):
             scheduler, "analyze", return_value=result
         ) as analyze:
             rc = scheduler.run_once(now)
-        self.assertEqual(rc, 3)  # T-10 window + T-60/T-120 catch-ups
+        self.assertEqual(rc, 4)  # T-10 window + T-60/T-90/T-120 catch-ups
         ingest.assert_called_once()
-        self.assertEqual(analyze.call_count, 3)
-        for key in ("conflict_t10", "conflict_t120", "water_t60"):
+        self.assertEqual(analyze.call_count, 4)
+        for key in ("conflict_t10", "conflict_t120", "water_t60", "water_t90"):
             self.assertIn(1, state["done"][key])
         save.assert_called_once()
         conn.close.assert_called_once()
@@ -269,7 +282,7 @@ class SchedulerTests(unittest.TestCase):
             scheduler, "send_actionable_email", return_value=1
         ) as send:
             rc = scheduler.run_once(now)
-        self.assertEqual(rc, 3)  # T-10 window + T-60/T-120 catch-ups
+        self.assertEqual(rc, 4)  # T-10 window + T-60/T-90/T-120 catch-ups
         append.assert_called_once()
         send.assert_called_once()
         self.assertFalse(hasattr(scheduler, "append_actionable_json"))
@@ -281,7 +294,12 @@ class SchedulerTests(unittest.TestCase):
         ]
         state = {
             "date": "2026-11-08",
-            "done": {"conflict_t10": [], "conflict_t120": [1], "water_t60": [1]},
+            "done": {
+                "conflict_t10": [],
+                "conflict_t120": [1],
+                "water_t60": [1],
+                "water_t90": [1],
+            },
         }
         kickoff = datetime(2026, 11, 8, 12, 0)
         result = SimpleNamespace(

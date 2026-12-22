@@ -138,11 +138,22 @@ class RulesTests(unittest.TestCase):
         t60 = get_strategy("water_t60")
         self.assertEqual((t60.prev_minutes, t60.decision_minutes), (120, 60))
         self.assertEqual(t60.kind, "water")
+        t90 = get_strategy("water_t90")
+        self.assertEqual((t90.prev_minutes, t90.decision_minutes), (150, 90))
+        self.assertEqual(t90.kind, "water")
+        self.assertEqual(t90.prev_label, "T-2.5h")
+        self.assertEqual(t90.decision_label, "T-90m")
+
+    def test_water_t90_triggers_with_flat_line(self):
+        spec = get_strategy("water_t90")
+        signal = evaluate_strategy(delta(0.0, 0.06, -0.06), spec)
+        self.assertTrue(signal.triggered)
+        self.assertEqual(signal.direction, "away")
 
     def test_resolve_strategies(self):
         keys = [spec.key for spec in resolve_strategies(["all"])]
         self.assertEqual(
-            keys, ["conflict_t10", "conflict_t120", "water_t60"]
+            keys, ["conflict_t10", "conflict_t120", "water_t60", "water_t90"]
         )
         keys = [spec.key for spec in resolve_strategies(["water_t60,conflict_t10"])]
         self.assertEqual(keys, ["water_t60", "conflict_t10"])

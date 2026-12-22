@@ -224,7 +224,8 @@ water: {_yaml_value(result.water)}
 
   <footer>
     规则来源：《规则回测分析结果.docx》 — conflict T-10m（T-30m→T-10m）、
-    conflict T-120m（T-3h→T-2h）、water T-60m（T-2h→T-1h）。<br>
+    conflict T-120m（T-3h→T-2h）、water T-60m（T-2h→T-1h）、
+    water T-90m（T-2.5h→T-90m）。<br>
     阈值：|Δ盘口| ≥ 0.25，|相对水位| ≥ 0.06；conflict 要求方向相反，water 要求盘口未动。<br>
     数据：odds_live_all，line_no=0，亚盘公司 2/3/6/7/10/13/22/23。非投注建议。
   </footer>

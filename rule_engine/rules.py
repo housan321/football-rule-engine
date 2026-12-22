@@ -9,6 +9,7 @@ strategy                                                        compares   bet a
 conflict T-10m                                                  T-30m→T-10m  T-10m
 conflict T-120m                                                 T-3h→T-2h    T-2h
 water T-60m                                                     T-2h→T-1h    T-1h
+water T-90m                                                     T-2.5h→T-90m T-90m
 ============================================================  =========  ==========
 
 Definitions (from 《规则回测分析结果.docx》):
@@ -56,6 +57,8 @@ class StrategySpec:
 def _window_label(minutes: int) -> str:
     if minutes >= 120 and minutes % 60 == 0:
         return f"T-{minutes // 60}h"
+    if minutes >= 120 and minutes % 30 == 0:
+        return f"T-{minutes / 60:g}h"
     return f"T-{minutes}m"
 
 
@@ -81,12 +84,20 @@ STRATEGIES: dict[str, StrategySpec] = {
         decision_minutes=60,
         kind="water",
     ),
+    "water_t90": StrategySpec(
+        key="water_t90",
+        label="water T-90m",
+        prev_minutes=150,
+        decision_minutes=90,
+        kind="water",
+    ),
 }
 
 DEFAULT_STRATEGY_KEYS: tuple[str, ...] = (
     "conflict_t10",
     "conflict_t120",
     "water_t60",
+    "water_t90",
 )
 
 PRICE_MODES = ("consensus", "best")
