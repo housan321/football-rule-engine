@@ -137,9 +137,6 @@ def format_actionable_body(results: list[AnalysisResult]) -> str:
     lines += [
         "",
         "说明：side_line 为下注方视角，负数=让球方；只记录触发的场次。",
-        "仓位：S1-core/S1-broad = water T-60m / water T-90m / conflict T-120m 的受让短盘"
-        "（S1-core 优先，标签互斥）；conflict T-10m 仍预测/跟踪，但不进入邮件推送。"
-        "建议注码为 bankroll 百分比，仅作邮件标记，不改变原始信号与 tracking 记录。",
         "规则：conflict T-10m / conflict T-120m / water T-60m / water T-90m；数据来源亚盘 odds_live_all；非投注建议。",
     ]
     return "\n".join(lines)
