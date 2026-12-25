@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T11:01:14",
+  "fetched_at": "2026-12-25T16:01:14",
   "matches": [
     {
       "fixture_id": 3112708,
@@ -377,6 +377,33 @@
       "home": "基马诺克",
       "away": "格拉斯哥流浪者",
       "kickoff": "2026-12-27T01:45:00",
+      "schedule_page": "20261226"
+    },
+    {
+      "fixture_id": 3003656,
+      "league_id": 5,
+      "league": "比甲",
+      "home": "标准列日",
+      "away": "圣吉罗斯",
+      "kickoff": "2026-12-27T03:45:00",
+      "schedule_page": "20261226"
+    },
+    {
+      "fixture_id": 3003661,
+      "league_id": 5,
+      "league": "比甲",
+      "home": "拉路维尔",
+      "away": "华斯兰德",
+      "kickoff": "2026-12-27T03:45:00",
+      "schedule_page": "20261226"
+    },
+    {
+      "fixture_id": 3004017,
+      "league_id": 36,
+      "league": "英超",
+      "home": "纽卡斯尔联",
+      "away": "曼彻斯特城",
+      "kickoff": "2026-12-27T04:00:00",
       "schedule_page": "20261226"
     }
   ]
