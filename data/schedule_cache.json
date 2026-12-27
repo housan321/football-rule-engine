@@ -1,15 +1,6 @@
 {
-  "fetched_at": "2026-12-27T11:01:14",
+  "fetched_at": "2026-12-27T16:01:16",
   "matches": [
-    {
-      "fixture_id": 3127568,
-      "league_id": 162,
-      "league": "日皇杯",
-      "home": "[日职联3] 柏太阳神(中)",
-      "away": "大阪钢巴 [日职联11]",
-      "kickoff": "2026-12-27T12:10:00",
-      "schedule_page": "20261227"
-    },
     {
       "fixture_id": 3127569,
       "league_id": 162,
@@ -377,6 +368,15 @@
       "home": "吉维森特",
       "away": "阿罗卡",
       "kickoff": "2026-12-29T02:45:00",
+      "schedule_page": "20261228"
+    },
+    {
+      "fixture_id": 3023569,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "波尔图",
+      "away": "葡萄牙国民",
+      "kickoff": "2026-12-29T04:45:00",
       "schedule_page": "20261228"
     }
   ]
