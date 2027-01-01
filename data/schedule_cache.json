@@ -1,24 +1,6 @@
 {
-  "fetched_at": "2027-01-01T11:01:26",
+  "fetched_at": "2027-01-01T16:01:23",
   "matches": [
-    {
-      "fixture_id": 3041426,
-      "league_id": 273,
-      "league": "澳超",
-      "home": "奥克兰FC",
-      "away": "阿德莱德联",
-      "kickoff": "2027-01-01T12:00:00",
-      "schedule_page": "20270101"
-    },
-    {
-      "fixture_id": 3133567,
-      "league_id": 162,
-      "league": "日皇杯",
-      "home": "[日职联8] 鹿岛鹿角(中)",
-      "away": "大阪钢巴 [日职联11]",
-      "kickoff": "2027-01-01T12:45:00",
-      "schedule_page": "20270101"
-    },
     {
       "fixture_id": 3041427,
       "league_id": 273,
@@ -530,6 +512,78 @@
       "home": "罗德兹",
       "away": "红星",
       "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2993921,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "蒙扎",
+      "away": "AC米兰",
+      "kickoff": "2027-01-03T03:45:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3013814,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "西班牙人",
+      "away": "巴塞罗那",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2995437,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "洛里昂",
+      "away": "欧塞尔",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2995438,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "摩纳哥",
+      "away": "尼斯",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2995440,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "图卢兹",
+      "away": "昂热",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2995441,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "特鲁瓦",
+      "away": "雷恩",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3014235,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "格拉纳达",
+      "away": "阿尔梅里亚",
+      "kickoff": "2027-01-03T04:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3023583,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "葡萄牙体育",
+      "away": "圣克拉拉",
+      "kickoff": "2027-01-03T04:30:00",
       "schedule_page": "20270102"
     }
   ]
