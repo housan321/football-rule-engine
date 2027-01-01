@@ -1,42 +1,6 @@
 {
-  "fetched_at": "2026-12-31T16:01:16",
+  "fetched_at": "2027-01-01T11:01:26",
   "matches": [
-    {
-      "fixture_id": 3041425,
-      "league_id": 273,
-      "league": "澳超",
-      "home": "中央海岸水手",
-      "away": "墨尔本城",
-      "kickoff": "2026-12-31T16:00:00",
-      "schedule_page": "20261231"
-    },
-    {
-      "fixture_id": 3047077,
-      "league_id": 292,
-      "league": "沙特联",
-      "home": "达曼协作",
-      "away": "费哈",
-      "kickoff": "2026-12-31T21:10:00",
-      "schedule_page": "20261231"
-    },
-    {
-      "fixture_id": 3047080,
-      "league_id": 292,
-      "league": "沙特联",
-      "home": "拉斯永恒",
-      "away": "哈森姆",
-      "kickoff": "2026-12-31T23:10:00",
-      "schedule_page": "20261231"
-    },
-    {
-      "fixture_id": 3047079,
-      "league_id": 292,
-      "league": "沙特联",
-      "home": "吉达联合",
-      "away": "布赖代合作",
-      "kickoff": "2027-01-01T01:00:00",
-      "schedule_page": "20261231"
-    },
     {
       "fixture_id": 3041426,
       "league_id": 273,
@@ -207,6 +171,366 @@
       "away": "埃弗顿",
       "kickoff": "2027-01-02T04:00:00",
       "schedule_page": "20270101"
+    },
+    {
+      "fixture_id": 3041428,
+      "league_id": 273,
+      "league": "澳超",
+      "home": "惠灵顿凤凰",
+      "away": "纽卡斯尔喷气机",
+      "kickoff": "2027-01-02T12:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3041429,
+      "league_id": 273,
+      "league": "澳超",
+      "home": "悉尼FC",
+      "away": "布里斯班狮吼",
+      "kickoff": "2027-01-02T16:40:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2993917,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "卡利亚里",
+      "away": "热那亚",
+      "kickoff": "2027-01-02T19:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3045700,
+      "league_id": 316,
+      "league": "马来超",
+      "home": "马六甲FC",
+      "away": "丁加奴",
+      "kickoff": "2027-01-02T20:15:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004032,
+      "league_id": 36,
+      "league": "英超",
+      "home": "布莱顿",
+      "away": "曼彻斯特联",
+      "kickoff": "2027-01-02T20:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3002160,
+      "league_id": 29,
+      "league": "苏超",
+      "home": "邓迪FC",
+      "away": "邓迪联",
+      "kickoff": "2027-01-02T20:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3013818,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "巴列卡诺",
+      "away": "马德里竞技",
+      "kickoff": "2027-01-02T21:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3014232,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "埃瓦尔",
+      "away": "皇家社会B队",
+      "kickoff": "2027-01-02T21:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3001697,
+      "league_id": 118,
+      "league": "以超",
+      "home": "海法马卡比",
+      "away": "基尔史莫纳夏普尔",
+      "kickoff": "2027-01-02T21:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3045701,
+      "league_id": 316,
+      "league": "马来超",
+      "home": "雪州",
+      "away": "吉兰丹红战士",
+      "kickoff": "2027-01-02T21:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3047078,
+      "league_id": 292,
+      "league": "沙特联",
+      "home": "费萨里哈曼",
+      "away": "利雅得体育",
+      "kickoff": "2027-01-02T21:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2993919,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "佛罗伦萨",
+      "away": "拉齐奥",
+      "kickoff": "2027-01-02T22:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2993923,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "都灵",
+      "away": "威尼斯",
+      "kickoff": "2027-01-02T22:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3047076,
+      "league_id": 292,
+      "league": "沙特联",
+      "home": "迪雷禾",
+      "away": "利雅得青年人",
+      "kickoff": "2027-01-02T22:55:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004030,
+      "league_id": 36,
+      "league": "英超",
+      "home": "阿森纳",
+      "away": "伊普斯维奇",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004031,
+      "league_id": 36,
+      "league": "英超",
+      "home": "布伦特福德",
+      "away": "水晶宫",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004035,
+      "league_id": 36,
+      "league": "英超",
+      "home": "利物浦",
+      "away": "考文垂",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004037,
+      "league_id": 36,
+      "league": "英超",
+      "home": "诺丁汉森林",
+      "away": "富勒姆",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004038,
+      "league_id": 36,
+      "league": "英超",
+      "home": "桑德兰",
+      "away": "赫尔城",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3002161,
+      "league_id": 29,
+      "league": "苏超",
+      "home": "福尔柯克",
+      "away": "希伯尼安",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3002162,
+      "league_id": 29,
+      "league": "苏超",
+      "home": "哈茨",
+      "away": "基马诺克",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3002163,
+      "league_id": 29,
+      "league": "苏超",
+      "home": "马瑟韦尔",
+      "away": "圣约翰斯通",
+      "kickoff": "2027-01-02T23:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3013815,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "莱万特",
+      "away": "巴伦西亚",
+      "kickoff": "2027-01-02T23:15:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3014234,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "赫罗纳",
+      "away": "萨瓦德尔",
+      "kickoff": "2027-01-02T23:15:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3001699,
+      "league_id": 118,
+      "league": "以超",
+      "home": "尼坦耶马卡比",
+      "away": "拉马特甘工人",
+      "kickoff": "2027-01-02T23:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2995434,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "布雷斯特",
+      "away": "马赛",
+      "kickoff": "2027-01-03T00:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3001694,
+      "league_id": 118,
+      "league": "以超",
+      "home": "哈浦尔耶路撒冷",
+      "away": "伊罗尼太巴列",
+      "kickoff": "2027-01-03T00:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3001700,
+      "league_id": 118,
+      "league": "以超",
+      "home": "布奈萨克宁哈普尔",
+      "away": "海法",
+      "kickoff": "2027-01-03T00:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3047082,
+      "league_id": 292,
+      "league": "沙特联",
+      "home": "卡达西亚",
+      "away": "塞哈特海湾",
+      "kickoff": "2027-01-03T00:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2993915,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "罗马",
+      "away": "弗洛西诺尼",
+      "kickoff": "2027-01-03T01:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3004029,
+      "league_id": 36,
+      "league": "英超",
+      "home": "伯恩茅斯",
+      "away": "阿斯顿维拉",
+      "kickoff": "2027-01-03T01:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3013820,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "皇家社会",
+      "away": "奥萨苏纳",
+      "kickoff": "2027-01-03T01:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3014240,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "巴拉多利德",
+      "away": "布尔戈斯",
+      "kickoff": "2027-01-03T01:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 3001698,
+      "league_id": 118,
+      "league": "以超",
+      "home": "马卡比迪克瓦",
+      "away": "比达耶路撒冷",
+      "kickoff": "2027-01-03T01:30:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997808,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "克莱蒙",
+      "away": "波城",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997809,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "第戎",
+      "away": "南特",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997810,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "USL敦刻尔克",
+      "away": "布洛涅",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997811,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "格勒诺布尔",
+      "away": "索肖",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997813,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "蒙彼利埃",
+      "away": "甘冈",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
+    },
+    {
+      "fixture_id": 2997815,
+      "league_id": 12,
+      "league": "法乙",
+      "home": "罗德兹",
+      "away": "红星",
+      "kickoff": "2027-01-03T02:00:00",
+      "schedule_page": "20270102"
     }
   ]
 }
