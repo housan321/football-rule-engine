@@ -1,15 +1,6 @@
 {
-  "fetched_at": "2027-01-02T11:01:10",
+  "fetched_at": "2027-01-02T16:01:20",
   "matches": [
-    {
-      "fixture_id": 3041428,
-      "league_id": 273,
-      "league": "澳超",
-      "home": "惠灵顿凤凰",
-      "away": "纽卡斯尔喷气机",
-      "kickoff": "2027-01-02T12:00:00",
-      "schedule_page": "20270102"
-    },
     {
       "fixture_id": 3041429,
       "league_id": 273,
@@ -656,6 +647,51 @@
       "home": "贝尔谢巴工人",
       "away": "迪克瓦夏普尔",
       "kickoff": "2027-01-04T02:15:00",
+      "schedule_page": "20270103"
+    },
+    {
+      "fixture_id": 2993916,
+      "league_id": 34,
+      "league": "意甲",
+      "home": "博洛尼亚",
+      "away": "尤文图斯",
+      "kickoff": "2027-01-04T03:45:00",
+      "schedule_page": "20270103"
+    },
+    {
+      "fixture_id": 2995442,
+      "league_id": 11,
+      "league": "法甲",
+      "home": "朗斯",
+      "away": "巴黎圣日耳曼",
+      "kickoff": "2027-01-04T03:45:00",
+      "schedule_page": "20270103"
+    },
+    {
+      "fixture_id": 3013813,
+      "league_id": 31,
+      "league": "西甲",
+      "home": "塞尔塔",
+      "away": "拉科鲁尼亚",
+      "kickoff": "2027-01-04T04:00:00",
+      "schedule_page": "20270103"
+    },
+    {
+      "fixture_id": 3014238,
+      "league_id": 33,
+      "league": "西乙",
+      "home": "马洛卡",
+      "away": "希洪竞技",
+      "kickoff": "2027-01-04T04:00:00",
+      "schedule_page": "20270103"
+    },
+    {
+      "fixture_id": 3023574,
+      "league_id": 23,
+      "league": "葡超",
+      "home": "吉马良斯",
+      "away": "里奥阿维",
+      "kickoff": "2027-01-04T04:30:00",
       "schedule_page": "20270103"
     }
   ]
